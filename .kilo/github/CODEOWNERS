@@ -1,0 +1,14 @@
+# Repository-wide fallback owner
+* @zahidprinters
+
+# Security and architecture
+00-Project-Charter-and-Decisions.md @zahidprinters
+01-Requirements-and-Product-Specification.md @zahidprinters
+02-System-Architecture.md @zahidprinters
+03a-Wire-Protocol.md @zahidprinters
+04-Identity-Trust-and-Security-Protocol.md @zahidprinters
+12-Threat-Model-and-Security-Review.md @zahidprinters
+
+# Active M-0 gate
+M-0-CLOSURE-PLAN.md @zahidprinters
+M0-REMEDIATION-STATUS.md @zahidprinters

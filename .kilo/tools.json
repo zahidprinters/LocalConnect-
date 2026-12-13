@@ -1,0 +1,204 @@
+{
+  "project": "LocalConnect",
+  "description": "Android-first serverless peer-to-peer messaging app",
+  "phase": "M-0 Planning — Coding NOT authorized",
+  "authority_order": [
+    "AGENTS.md (top-level AI agent instructions)",
+    "M-0-CLOSURE-PLAN.md (canonical M-0 findings register)",
+    "Architecture package 00-12 (current decisions)",
+    "LOCALCONNECT-MASTER-FEATURE-IMPLEMENTATION-PLAN.md (feature inventory)",
+    "Legacy Master Project Plan (historical only)"
+  ],
+  "key_documents": {
+    "charter": "00-Project-Charter-and-Decisions.md",
+    "requirements": "01-Requirements-and-Product-Specification.md",
+    "architecture": "02-System-Architecture.md",
+    "roadmap": "11-Development-Roadmap.md",
+    "decisions": "decision-register.md",
+    "dependencies": "dependency-register.md",
+    "features": "FEATURE-REGISTER.md",
+    "closure_plan": "M-0-CLOSURE-PLAN.md",
+    "master_plan": "LOCALCONNECT-MASTER-FEATURE-IMPLEMENTATION-PLAN.md",
+    "project_overview": "PROJECT-OVERVIEW.md"
+  },
+  "environment": {
+    "java": {
+      "jdk17_path": "D:\\Android\\jdk-17\\jdk-17.0.13+11",
+      "jdk17_bin": "D:\\Android\\jdk-17\\jdk-17.0.13+11\\bin\\java.exe",
+      "jdk17_version": "17.0.13 (Temurin)",
+      "jdk8_path": "C:\\Program Files\\Common Files\\Oracle\\Java\\java8path",
+      "jdk8_version": "1.8.0_503",
+      "note": "Use JDK 17 for Android Gradle Plugin 8+. Default 'java' in PATH is JDK 8."
+    },
+    "android_sdk": {
+      "sdk_root": "D:\\Android\\Sdk",
+      "android_home": "D:\\Android\\Sdk",
+      "cmdline_tools": "D:\\Android\\Sdk\\cmdline-tools\\latest\\bin",
+      "platform_tools": "D:\\Android\\Sdk\\platform-tools",
+      "emulator": "D:\\Android\\Sdk\\emulator",
+      "build_tools": "D:\\Android\\Sdk\\build-tools\\34.0.0",
+      "platforms": "D:\\Android\\Sdk\\platforms\\android-34",
+      "system_images": {
+        "target": "system-images;android-34;default;x86_64",
+        "status": "installed"
+      },
+      "sdkmanager": "D:\\Android\\Sdk\\cmdline-tools\\latest\\bin\\sdkmanager.bat",
+      "avdmanager": "D:\\Android\\Sdk\\cmdline-tools\\latest\\bin\\avdmanager.bat",
+      "adb": "D:\\Android\\Sdk\\platform-tools\\adb.exe"
+    },
+    "gradle": {
+      "gradle_home": "D:\\Android\\gradle-8.7",
+      "gradle_bin": "D:\\Android\\gradle-8.7\\bin\\gradle.bat",
+      "version": "8.7",
+      "kotlin_version": "1.9.22",
+      "groovy_version": "3.0.17",
+      "jvm_version": "17.0.13"
+    },
+    "git": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "version": "2.55.0"
+    },
+    "node": {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "version": "v25.3.0",
+      "npm_version": "11.12.1"
+    },
+    "python": {
+      "path": "C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "version": "3.11.9"
+    },
+    "avd": {
+      "name": "localconnect-test",
+      "status": "created",
+      "device": "pixel_7",
+      "api_level": 34,
+      "path": "C:\\Users\\PC\\.android\\avd\\localconnect-test.avd",
+      "sdcard": "512 MB"
+    }
+  },
+  "paths_to_add_to_path": [
+    "D:\\Android\\jdk-17\\jdk-17.0.13+11\\bin",
+    "D:\\Android\\gradle-8.7\\bin",
+    "D:\\Android\\Sdk\\cmdline-tools\\latest\\bin",
+    "D:\\Android\\Sdk\\platform-tools",
+    "D:\\Android\\Sdk\\emulator"
+  ],
+  "environment_variables": {
+    "JAVA_HOME": "D:\\Android\\jdk-17\\jdk-17.0.13+11",
+    "ANDROID_HOME": "D:\\Android\\Sdk",
+    "ANDROID_SDK_ROOT": "D:\\Android\\Sdk",
+    "GRADLE_HOME": "D:\\Android\\gradle-8.7",
+    "GRADLE_USER_HOME": "D:\\LocalConnect\\.gradle",
+    "TEMP": "D:\\LocalConnect\\temp",
+    "TMP": "D:\\LocalConnect\\temp",
+    "KOTLIN_DAEMON_TEMP": "D:\\LocalConnect\\temp\\kotlin",
+    "JAVA_TMPDIR": "D:\\LocalConnect\\temp\\java"
+  },
+  "artifact_isolation": {
+    "project_root": "D:\\LocalConnect",
+    "gradle_cache": "D:\\LocalConnect\\.gradle",
+    "temp_root": "D:\\LocalConnect\\temp",
+    "kotlin_temp": "D:\\LocalConnect\\temp\\kotlin",
+    "java_temp": "D:\\LocalConnect\\temp\\java",
+    "authorized_temp_folders": [
+      "D:\\LocalConnect\\temp",
+      "D:\\LocalConnect\\LocalConnect_temp"
+    ],
+    "prohibited_in_project_root": [
+      "*/build/ (except Gradle standard under modules)",
+      "*.log",
+      "*.tmp",
+      "*.temp",
+      "hs_err_pid*.log",
+      ".idea/",
+      ".vscode/",
+      "*.iml"
+    ],
+    "gitignore_requirements": [
+      "*/build/",
+      "*/out/",
+      "*.apk",
+      "*.aar",
+      "*.class",
+      "*.dex",
+      ".gradle/",
+      ".kotlin/",
+      ".local/",
+      ".temp/",
+      "temp/ (except temp/.gitkeep)",
+      "*.log",
+      "*.tmp",
+      "*.temp",
+      "hs_err_pid*.log",
+      ".idea/",
+      ".vscode/",
+      "*.iml"
+    ]
+  },
+  "tech_stack_approved": {
+    "language": "Kotlin 2.5.0",
+    "ui": "Jetpack Compose",
+    "architecture": "Clean Architecture + modular MVVM + feature modules (D-010 approved; F-023 contracts open)",
+    "di": "Manual initially (Hilt deferred)",
+    "async": "Kotlin Coroutines + Flow",
+    "database": "Room 2.6.1/3.x + SQLCipher 4.21.0 Community Edition",
+    "discovery": "NSD/mDNS primary (system picker); Wi-Fi Direct and BLE deferred",
+    "transport": "TCP + TLS 1.3 only (QUIC deferred)",
+    "crypto_protocol": "MLS (RFC 9420) direction; implementation library (OpenMLS vs mls-rs) pending spike + audit",
+    "primitives": "Per selected MLS implementation",
+    "key_storage": "Android Keystore (AES-256-GCM, non-exportable) wrapping raw DB key",
+    "background": "WorkManager (deferrable) + Foreground Services (active)",
+    "build": "Gradle 9.8.1 + Kotlin DSL + Version Catalogs; KSP when required",
+    "testing": "JUnit 5 / AndroidX Test (candidates)",
+    "min_sdk": 29,
+    "target_sdk": 36,
+    "compile_sdk": 37
+  },
+  "decision_summary": {
+    "approved": ["D-001", "D-002", "D-003", "D-004", "D-005", "D-006", "D-010", "D-011", "D-012", "D-013", "D-014", "D-015", "D-016", "D-018", "D-023", "D-024", "D-025", "D-026", "D-027", "D-028", "D-029", "D-030", "D-031", "D-032"],
+    "owner_preference_evidence_pending": ["D-007", "D-008", "D-009", "D-016"],
+    "proposed": ["D-017", "D-020", "D-021", "D-022"],
+    "excluded": ["D-019 (covered by D-013)"],
+    "clarifications_needed": [
+      "D-014: Stable discovery-ID vs rotating-ID privacy conflict",
+      "D-015: 'Single revocation action' target/scope semantics",
+      "D-016: SQLCipher edition, key hierarchy, recovery design",
+      "D-026: MLS implementation library selection (OpenMLS vs mls-rs)",
+      "D-027: Room + SQLCipher 4.21.0 integration verification"
+    ]
+  },
+  "first_release_scope": [
+    "Identity creation",
+    "Manual/QR endpoint exchange",
+    "Local Wi-Fi/hotspot communication",
+    "Mutual approval",
+    "Encrypted messaging",
+    "Offline queue",
+    "Local persistence"
+  ],
+  "deferred": [
+    "Automatic Wi-Fi discovery",
+    "Bluetooth fallback",
+    "File sharing",
+    "Voice calling",
+    "Video calling",
+    "Groups",
+    "Internet P2P",
+    "Backup/restore (scope under consideration, mechanism pending)",
+    "QUIC transport",
+    "Wi-Fi Direct discovery",
+    "BLE proximity discovery"
+  ],
+  "notes": [
+    "JDK 17 must be first in PATH before JDK 8 for Android builds",
+    "System image for android-34 x86_64 installed successfully",
+    "AVD 'localconnect-test' created (pixel_7, API 34, x86_64)",
+    "Gradle 8.7 installed but Kotlin 2.5.0 requires Gradle 9.8.1 + AGP 9.4.1",
+    "Kotlin 2.5.0 / Gradle 8.5 / AGP 8.2.0 combination is INCOMPATIBLE (D-021)",
+    "All D-023 through D-032 are PROVISIONAL — pending ADR formalization and M-1 authorization",
+    "Signal library is AGPLv3 — incompatible; MLS (RFC 9420) direction approved",
+    "No major dependency approved - all require security review and human approval",
+    "Coding NOT authorized until Gate A + explicit M-1 authorization",
+    "M-1 authorization is SEPARATE from technology selections (AGENTS.md Rule 7)"
+  ]
+}

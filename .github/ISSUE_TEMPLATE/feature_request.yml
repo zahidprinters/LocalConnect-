@@ -1,0 +1,86 @@
+name: Feature Request
+description: Suggest a new feature or enhancement
+title: "[FEATURE] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a feature! Please provide context and rationale.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem does this feature solve? What user need does it address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the feature you'd like to see implemented
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Other solutions or approaches you've considered
+    validations:
+      required: false
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Target Milestone
+      description: Which roadmap milestone does this align with?
+      options:
+        - M-1: Project Foundation
+        - M-2: Device Identity & Profile
+        - M-3: Peer Discovery & Pairing
+        - M-4: Direct Private Messaging
+        - M-5: Group Messaging
+        - M-6: File Sharing
+        - M-7: One-to-One Voice/Video
+        - M-8: Group Voice/Video
+        - M-9: Security, Reliability & Testing
+        - Future / Backlog
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Functional Area
+      options:
+        - Identity / Profile
+        - Discovery / Pairing
+        - Messaging
+        - Groups
+        - Calling
+        - File Sharing
+        - Security / Encryption
+        - Database / Storage
+        - Background / Notifications
+        - UI / UX
+        - Architecture / Infrastructure
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: requirements
+    attributes:
+      label: Requirements
+      options:
+        - label: This feature aligns with LocalConnect principles (serverless, mutual approval, E2E encryption)
+          required: true
+        - label: I have reviewed the roadmap and architecture documents
+          required: true
+        - label: This feature does not require custom cryptography
+          required: true
+        - label: Security and privacy implications have been considered
+          required: true

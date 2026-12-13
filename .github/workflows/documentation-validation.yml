@@ -1,0 +1,75 @@
+name: Documentation Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**/*.md'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+  pull_request:
+    paths:
+      - 'docs/**/*.md'
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+
+jobs:
+  validate-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install validation dependencies
+        run: |
+          pip install markdown-link-check pymarkdownlnt
+
+      - name: Check Markdown links
+        run: |
+          markdown-link-check -q README.md
+          markdown-link-check -q AGENTS.md
+          markdown-link-check -q CLAUDE.md
+          find docs -name "*.md" -exec markdown-link-check -q {} \;
+
+      - name: Lint Markdown
+        run: |
+          pymarkdownlnt scan README.md
+          pymarkdownlnt scan AGENTS.md
+          pymarkdownlnt scan CLAUDE.md
+          find docs -name "*.md" -exec pymarkdownlnt scan {} \;
+
+      - name: Verify decision register consistency
+        run: |
+          python .github/scripts/validate_docs.py
+
+      - name: Check for required documents
+        run: |
+          REQUIRED_DOCS=(
+            "docs/architecture/00-Project-Charter-and-Decisions.md"
+            "docs/requirements/01-Requirements-and-Product-Specification.md"
+            "docs/architecture/02-System-Architecture.md"
+            "docs/roadmap/11-Development-Roadmap.md"
+            "docs/decisions/decision-register.md"
+            "docs/decisions/dependency-register.md"
+            "docs/decisions/FEATURE-REGISTER.md"
+            "docs/roadmap/M-0-CLOSURE-PLAN.md"
+            "docs/security/12-Threat-Model-and-Security-Review.md"
+          )
+          for doc in "${REQUIRED_DOCS[@]}"; do
+            if [ ! -f "$doc" ]; then
+              echo "::error::Missing required document: $doc"
+              exit 1
+            fi
+          done
+          echo "All required documents present."
+
+      - name: Validate cross-references
+        run: |
+          python .github/scripts/validate_crossrefs.py

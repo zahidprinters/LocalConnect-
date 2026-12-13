@@ -1,0 +1,33 @@
+# .cursorrules — Cursor instructions for LocalConnect
+
+LocalConnect is an Android peer-to-peer communication application in planning and architecture phase. Coding is NOT yet authorized.
+
+## Project rules (same as AGENTS.md)
+
+1. Never code before requirements and architecture are approved.
+2. Never damage existing functionality.
+3. Keep feature modules independent (modular development).
+4. Security first — never invent crypto, never expose keys, validate network data, verify device identity, respect mutual connection approval.
+5. No fake completion — do not claim tests passed without running them.
+6. Update documentation when behavior changes.
+7. Require human approval before changing architecture, removing functionality, breaking database changes, introducing major dependencies, changing security protocols, or starting implementation while planning.
+
+## Key project facts
+
+- Platform: Android
+- Language: Kotlin
+- UI: Jetpack Compose
+- Architecture: Clean Architecture + modular MVVM
+- No mandatory central messaging server; direct device-to-device preferred
+- Mutual user approval required before trusted connections
+- End-to-end encryption (Ed25519, X25519, XChaCha20-Poly1305, Android Keystore)
+- Coding authorization: Not yet granted
+
+## Behavior
+
+- Read AGENTS.md before making changes.
+- Do not implement any feature before explicit authorization.
+- Preserve existing working behavior.
+- Validate all incoming network data.
+- Respect mutual connection approval.
+- Never generate or guess URLs unless they help with programming tasks.

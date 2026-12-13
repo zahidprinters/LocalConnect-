@@ -1,0 +1,40 @@
+# LocalConnect Code Owners
+
+# Global owners
+* @zahidprinters
+
+# Documentation
+/docs/ @zahidprinters
+
+# Architecture & Security
+/docs/architecture/ @zahidprinters
+/docs/security/ @zahidprinters
+
+# Build & CI
+/build.gradle.kts @zahidprinters
+/settings.gradle.kts @zahidprinters
+/gradle.properties @zahidprinters
+/libs.versions.toml @zahidprinters
+/.github/workflows/ @zahidprinters
+
+# Android Application
+/app/ @zahidprinters
+
+# Core Modules
+/core/ @zahidprinters
+
+# Services
+/services/ @zahidprinters
+
+# Transport
+/transport/ @zahidprinters
+
+# Features
+/features/ @zahidprinters
+
+# Kilo Configuration
+/.kilo/ @zahidprinters
+
+# Agent Instructions
+/AGENTS.md @zahidprinters
+/CLAUDE.md @zahidprinters
